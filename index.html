@@ -1055,6 +1055,7 @@ footer { font-size: 14px; }
   const runCard = (delay) => {
     const id = ++cardRun;
     if (reduce) { qt.style.opacity = 0; return; }
+    [qt, big, cardP].forEach(el => el.getAnimations().forEach(a => a.cancel()));
     big.style.opacity = 0; cardP.style.opacity = 0; qt.style.opacity = 1;
     qcode.textContent = Q_WIDE; QUERY = qt.scrollWidth > qt.clientWidth + 1 ? Q_NARROW : Q_WIDE; qcode.textContent = "";
     sp.getAnimations().forEach(a => a.cancel()); pf.getAnimations().forEach(a => a.cancel());
@@ -1063,10 +1064,10 @@ footer { font-size: 14px; }
     const type = () => {
       if (id !== cardRun) return;
       i = Math.min(QUERY.length, i + 1); qcode.textContent = QUERY.slice(0, i);
-      if (i < QUERY.length) return setTimeout(type, 38);
+      if (i < QUERY.length) return setTimeout(type, 3000 / QUERY.length);
       setTimeout(() => {
         if (id !== cardRun) return;
-        qt.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: "forwards" }).onfinish = () => { qt.style.opacity = 0; };
+        qt.style.opacity = 0; qt.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350 });
         big.style.opacity = ""; cardP.style.opacity = "";
         big.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 400, easing: "ease-out" });
         cardP.animate([{ opacity: 0 }, { opacity: .7 }], { duration: 400 });
