@@ -576,6 +576,8 @@ footer { font-size: 14px; }
 .dark a.clink:hover .v { color: hsl(var(--h2) 66% 55%); }
 .dark footer { color: hsl(var(--h) 9% 62%); }
 .contact.dark .big span { color: hsl(var(--h) 6% 52%); }
+.impact-wrap { padding-top: max(56px, calc(90 * var(--u))); }
+@media (max-width: 760px) { .impact-wrap { padding-top: 40px; } }
 </style>
 </head>
 <body>
@@ -639,18 +641,6 @@ footer { font-size: 14px; }
     </a>
   </div>
 </header>
-
-<!-- ================= BAR ================= -->
-<div class="bar wide">
-  <div></div>
-  <a href="#statement" class="mid">Scroll down <i><svg width="14" height="14"><use href="#i-down"/></svg></i></a>
-  <div class="r g">Data in detail</div>
-</div>
-
-<!-- ================= STATEMENT ================= -->
-<section class="statement" id="statement">
-  <h2 id="fillText">Turning complex datasets into actionable business strategies through SQL, Python, and interactive data storytelling.</h2>
-</section>
 
 <!-- ================= IMPACT ================= -->
 <div class="impact-wrap">
@@ -990,13 +980,6 @@ footer { font-size: 14px; }
     document.querySelectorAll(".rv, #grid8, #interests, .rowsfx").forEach(el => el.classList.add("in"));
   }
 
-  /* statement: words fill grey -> white in reading order */
-  const fill = document.getElementById("fillText");
-  const words = fill.textContent.trim().split(/\s+/);
-  fill.setAttribute("aria-label", fill.textContent.trim());
-  fill.innerHTML = words.map(w => '<span class="w" aria-hidden="true">' + w + '</span>').join(" ");
-  const spans = [...fill.querySelectorAll(".w")];
-
   /* scroll-linked: photo drift + statement fill */
   const photo = document.getElementById("heroPhoto");
   let ticking = false;
@@ -1004,15 +987,6 @@ footer { font-size: 14px; }
     ticking = false;
     const vh = innerHeight, y = scrollY;
     if (!reduce && !phone()) photo.style.transform = "translateY(" + (y * 0.12) + "px)";
-    const r = fill.getBoundingClientRect();
-    let p = (vh * 0.85 - r.top) / (r.height + vh * 0.35);
-    p = reduce ? 1 : Math.max(0, Math.min(1, p));
-    const lit = p * (spans.length + 3);
-    spans.forEach((s, i) => {
-      const k = Math.max(0, Math.min(1, (lit - i) / 3));
-      const g = Math.round(111 + (244 - 111) * k);
-      s.style.color = "rgb(" + g + "," + g + "," + g + ")";
-    });
   };
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   addEventListener("resize", update);
