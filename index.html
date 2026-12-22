@@ -500,6 +500,53 @@ footer { font-size: 14px; }
   .title { margin-top: 34px; }
 }
 @media (max-width: 360px) { .nav a { padding-inline: 8px; font-size: 13px; } .nav a[href="#about"] { display: flex; } }
+
+/* hero photo: wider box, long smooth side fade */
+@media (min-width: 761px) {
+  .hero-photo { left: calc(232 * var(--u)); width: calc(976 * var(--u));
+    -webkit-mask-image: linear-gradient(90deg, hsl(var(--h) 8% 3% / 0.000) 0.0%, hsl(var(--h) 8% 3% / 0.020) 2.8%, hsl(var(--h) 8% 3% / 0.074) 5.7%, hsl(var(--h) 8% 3% / 0.156) 8.5%, hsl(var(--h) 8% 3% / 0.259) 11.3%, hsl(var(--h) 8% 3% / 0.376) 14.2%, hsl(var(--h) 8% 3% / 0.500) 17.0%, hsl(var(--h) 8% 3% / 0.624) 19.8%, hsl(var(--h) 8% 3% / 0.741) 22.7%, hsl(var(--h) 8% 3% / 0.844) 25.5%, hsl(var(--h) 8% 3% / 0.926) 28.3%, hsl(var(--h) 8% 3% / 0.980) 31.2%, hsl(var(--h) 8% 3% / 1.000) 34.0%, hsl(var(--h) 8% 3% / 1.000) 66.0%, hsl(var(--h) 8% 3% / 0.980) 68.8%, hsl(var(--h) 8% 3% / 0.926) 71.7%, hsl(var(--h) 8% 3% / 0.844) 74.5%, hsl(var(--h) 8% 3% / 0.741) 77.3%, hsl(var(--h) 8% 3% / 0.624) 80.2%, hsl(var(--h) 8% 3% / 0.500) 83.0%, hsl(var(--h) 8% 3% / 0.376) 85.8%, hsl(var(--h) 8% 3% / 0.259) 88.7%, hsl(var(--h) 8% 3% / 0.156) 91.5%, hsl(var(--h) 8% 3% / 0.074) 94.3%, hsl(var(--h) 8% 3% / 0.020) 97.2%, hsl(var(--h) 8% 3% / 0.000) 100.0%), linear-gradient(180deg, transparent 0, hsl(var(--h) 8% 3% / .5) 7%, hsl(var(--h) 8% 3%) 16%); mask-image: linear-gradient(90deg, hsl(var(--h) 8% 3% / 0.000) 0.0%, hsl(var(--h) 8% 3% / 0.020) 2.8%, hsl(var(--h) 8% 3% / 0.074) 5.7%, hsl(var(--h) 8% 3% / 0.156) 8.5%, hsl(var(--h) 8% 3% / 0.259) 11.3%, hsl(var(--h) 8% 3% / 0.376) 14.2%, hsl(var(--h) 8% 3% / 0.500) 17.0%, hsl(var(--h) 8% 3% / 0.624) 19.8%, hsl(var(--h) 8% 3% / 0.741) 22.7%, hsl(var(--h) 8% 3% / 0.844) 25.5%, hsl(var(--h) 8% 3% / 0.926) 28.3%, hsl(var(--h) 8% 3% / 0.980) 31.2%, hsl(var(--h) 8% 3% / 1.000) 34.0%, hsl(var(--h) 8% 3% / 1.000) 66.0%, hsl(var(--h) 8% 3% / 0.980) 68.8%, hsl(var(--h) 8% 3% / 0.926) 71.7%, hsl(var(--h) 8% 3% / 0.844) 74.5%, hsl(var(--h) 8% 3% / 0.741) 77.3%, hsl(var(--h) 8% 3% / 0.624) 80.2%, hsl(var(--h) 8% 3% / 0.500) 83.0%, hsl(var(--h) 8% 3% / 0.376) 85.8%, hsl(var(--h) 8% 3% / 0.259) 88.7%, hsl(var(--h) 8% 3% / 0.156) 91.5%, hsl(var(--h) 8% 3% / 0.074) 94.3%, hsl(var(--h) 8% 3% / 0.020) 97.2%, hsl(var(--h) 8% 3% / 0.000) 100.0%), linear-gradient(180deg, transparent 0, hsl(var(--h) 8% 3% / .5) 7%, hsl(var(--h) 8% 3%) 16%); }
+  .hero-photo img { object-position: 50% 12%; }
+}
+
+/* skills: top tools, pills */
+.toptools { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: max(12px, calc(14 * var(--u))); }
+.tt { position: relative; background: hsl(var(--h) 9% 92.5%); border-radius: 12px; padding: max(22px, calc(28 * var(--u))) max(20px, calc(24 * var(--u))) max(22px, calc(26 * var(--u))); display: flex; flex-direction: column; min-height: calc(250 * var(--u)); overflow: hidden; transition: transform .35s var(--ease), box-shadow .35s; }
+.tt::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--accent); }
+.tt:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.tt.dark { background: var(--ink); color: var(--text); }
+.tt .k { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: hsl(var(--h) 6% 36%); }
+.tt.dark .k { color: hsl(var(--h) 9% 66%); }
+.tt h3 { margin: 10px 0 6px; font-family: 'Archivo', sans-serif; font-stretch: 104%; font-weight: 640; font-size: clamp(34px, calc(48 * var(--u)), 58px); line-height: .95; letter-spacing: -.045em; }
+.tt .sub { font-size: 14.5px; color: hsl(var(--h) 6% 30%); }
+.tt.dark .sub { color: hsl(var(--h) 9% 72%); }
+.tt .used { margin-top: auto; padding-top: 22px; border-top: 1px solid var(--line-l); font-size: 14.5px; line-height: 1.4; }
+.tt.dark .used { border-top-color: var(--line-d); }
+.tt .used span { display: block; font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; opacity: .62; margin-bottom: 4px; }
+.tt .used b { font-weight: 600; }
+.prow { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px var(--col-gap); align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line-l); }
+.toptools + .prow { margin-top: calc(44 * var(--u)); border-top: 1px solid var(--line-l); }
+.prow .label { color: hsl(var(--h) 6% 36%); }
+.prow .pills, #skills .interests .ilist { grid-column: 2 / 4; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pills span { font-size: 15px; font-weight: 500; padding: 8px 16px; border-radius: 999px; border: 1px solid hsl(var(--h) 4% 6.7% / .2); background: hsl(var(--h) 9% 92.5% / .6); }
+.pills span small { font-size: 13px; font-weight: 400; opacity: .7; margin-left: 4px; }
+#skills .interests { margin-top: 0; padding: 22px 0; border-bottom: 1px solid var(--line-l); display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px var(--col-gap); }
+#skills .interests .ilist { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 1024px) { .toptools { grid-template-columns: repeat(2, minmax(0,1fr)); } .tt { min-height: 220px; } }
+@media (max-width: 760px) {
+  .toptools { gap: 10px; }
+  .tt { min-height: 0; padding: 18px 16px; }
+  .tt h3 { font-size: 30px; }
+  .tt .sub { font-size: 13.5px; }
+  .tt .used { padding-top: 14px; margin-top: 16px; font-size: 13.5px; }
+  .prow, #skills .interests { grid-template-columns: 1fr; gap: 12px; }
+  .prow .pills, #skills .interests .ilist { grid-column: auto; }
+  .toptools + .prow { margin-top: 30px; }
+  section.blk { padding-inline: 20px; }
+  .tt .k { letter-spacing: .08em; font-size: 12px; }
+  .pills span { font-size: 14px; padding: 7px 13px; }
+}
+@media (max-width: 360px) { .toptools { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -766,23 +813,17 @@ footer { font-size: 14px; }
 <!-- ================= SKILLS ================= -->
 <section class="blk light" id="skills">
   <div class="sec-head"><div class="label">03 / Skills</div><h2>Skills <em>&amp;</em><br>Interests</h2></div>
-  <div class="sgrid">
-    <div class="scol rv">
-      <h3>Programming &amp; Querying</h3>
-      <ul><li>Python<small>pandas, NumPy, matplotlib, seaborn</small></li><li>SQL<small>SQLite</small></li><li>HTML</li><li>Chart.js</li></ul>
-    </div>
-    <div class="scol rv" style="--d:.1s">
-      <h3>BI &amp; Analytics Tools</h3>
-      <ul><li>Power BI</li><li>Tableau</li><li>Alteryx</li><li>Excel</li><li>SAP</li></ul>
-    </div>
-    <div class="scol rv" style="--d:.2s">
-      <h3>Core Competencies</h3>
-      <ul><li>Data Modeling</li><li>Data Cleaning</li><li>Star Schema Design</li><li>Exploratory Data Analysis (EDA)</li><li>Regression &amp; Correlation Analysis</li><li>Dashboards</li><li>Control Testing</li><li>AI Tools <small>ChatGPT, Claude</small></li></ul>
-    </div>
+  <div class="toptools">
+    <div class="tt dark rv"><span class="k">Programming</span><h3>Python</h3><div class="sub">pandas, NumPy, matplotlib, seaborn</div><div class="used"><span>Used in</span><b>TruBridge, Meridian</b></div></div>
+    <div class="tt rv" style="--d:.08s"><span class="k">Querying</span><h3>SQL</h3><div class="sub">SQLite</div><div class="used"><span>Used in</span><b>Breaking Games, Data to Decisions</b></div></div>
+    <div class="tt dark rv" style="--d:.16s"><span class="k">BI</span><h3>Power BI</h3><div class="sub">Interactive dashboards</div><div class="used"><span>Used in</span><b>TruBridge</b></div></div>
+    <div class="tt rv" style="--d:.24s"><span class="k">BI</span><h3>Tableau</h3><div class="sub">Dashboards for team projects</div><div class="used"><span>Used in</span><b>Meridian, Data to Decisions</b></div></div>
   </div>
+  <div class="prow rv"><span class="label">Other tools</span><div class="pills"><span>Excel</span><span>Alteryx</span><span>SAP</span><span>HTML</span><span>Chart.js</span></div></div>
+  <div class="prow rv"><span class="label">Core competencies</span><div class="pills"><span>Data Modeling <small>incl. star schemas</small></span><span>Data Cleaning</span><span>Exploratory Data Analysis</span><span>Regression &amp; Correlation</span><span>Control Testing</span><span>AI Tools <small>ChatGPT, Claude</small></span></div></div>
   <div class="interests" id="interests">
     <span class="label">Interests</span>
-    <span>Running</span><span>Hiking</span><span>Reading</span><span>Festivals</span><span>Music</span><span>Video Games</span><span>Blind Boxes</span><span>Traveling</span><span>Photography</span><span>Cafe Hopping</span>
+    <div class="ilist"><span>Running</span><span>Hiking</span><span>Reading</span><span>Festivals</span><span>Music</span><span>Video Games</span><span>Blind Boxes</span><span>Traveling</span><span>Photography</span><span>Cafe Hopping</span></div>
   </div>
 </section>
 
