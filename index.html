@@ -578,6 +578,24 @@ footer { font-size: 14px; }
 .contact.dark .big span { color: hsl(var(--h) 6% 52%); }
 .impact-wrap { padding-top: max(56px, calc(90 * var(--u))); }
 @media (max-width: 760px) { .impact-wrap { padding-top: 40px; } }
+
+/* Work & Leadership roll-in */
+.rv-title { opacity: 1; transform: none; overflow: hidden; padding-bottom: .06em; }
+.rv-title > span { display: inline-block; transform: translateY(105%); transition: transform 1s var(--ease) var(--d, 0s); }
+.rv-title.in > span { transform: none; }
+#experience .row { position: relative; border-top-color: transparent; }
+#experience .row::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--line-l); transform: scaleX(0); transform-origin: left; transition: transform 1.1s var(--ease) var(--d, 0s); }
+#experience .row.in::before { transform: none; }
+#experience .row h3, #experience .row .org, #experience .row .meta { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--d, 0s) + .12s); }
+#experience .row.in h3, #experience .row.in .org, #experience .row.in .meta { opacity: 1; transform: none; }
+#experience .row li { opacity: 0; transform: translateX(-12px); transition: opacity .6s var(--ease), transform .7s var(--ease); }
+#experience .row.in li { opacity: 1; transform: none; }
+#experience .row.in li:nth-child(1) { transition-delay: calc(var(--d, 0s) + .25s); }
+#experience .row.in li:nth-child(2) { transition-delay: calc(var(--d, 0s) + .35s); }
+#experience .row.in li:nth-child(3) { transition-delay: calc(var(--d, 0s) + .45s); }
+#experience .row.in li:nth-child(4) { transition-delay: calc(var(--d, 0s) + .55s); }
+#experience .row.rv { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv-title > span, #experience .row::before, #experience .row h3, #experience .row .org, #experience .row .meta, #experience .row li { transform: none !important; opacity: 1 !important; transition: none !important; } }
 </style>
 </head>
 <body>
@@ -780,8 +798,8 @@ footer { font-size: 14px; }
 
 <!-- ================= EXPERIENCE ================= -->
 <section class="blk light alt" id="experience">
-  <div class="sec-head"><h2>Work <em>&amp;</em> Leadership</h2></div>
-  <div class="tabs" role="tablist" aria-label="Experience categories">
+  <div class="sec-head"><h2 class="rv rv-title"><span>Work <em>&amp;</em> Leadership</span></h2></div>
+  <div class="tabs rv" style="--d:.15s" role="tablist" aria-label="Experience categories">
     <span class="slider" aria-hidden="true"></span>
     <button class="tab" role="tab" id="t-data" aria-selected="true" aria-controls="p-data">Data<span class="xs-hide"> &amp; Analytics</span></button>
     <button class="tab" role="tab" id="t-lead" aria-selected="false" aria-controls="p-lead"><span class="sm-hide">Campus </span>Leadership &amp; Roles</button>
@@ -920,7 +938,9 @@ footer { font-size: 14px; }
       document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
     });
     slide(tabsWrap, t);
-    document.querySelectorAll("#" + t.getAttribute("aria-controls") + " .rv").forEach(el => io && io.observe(el));
+    const rows = [...document.querySelectorAll("#" + t.getAttribute("aria-controls") + " .rv")];
+    rows.forEach(el => el.classList.remove("in")); void tabsWrap.offsetWidth;
+    requestAnimationFrame(() => rows.forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add("in"); }));
   }));
   const layoutSliders = () => { slide(nav, navOn() || nav.querySelector("a")); slide(tabsWrap, tabs.find(t => t.getAttribute("aria-selected") === "true")); };
   addEventListener("resize", layoutSliders);
