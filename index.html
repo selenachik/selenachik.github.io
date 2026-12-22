@@ -606,11 +606,6 @@ footer { font-size: 14px; }
 }
 /* scroll progress */
 .sprog { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, hsl(var(--h2) 70% 34%), hsl(var(--h2) 60% 52%)); z-index: 60; pointer-events: none; }
-/* cursor dot */
-.cdot { position: fixed; top: 0; left: 0; width: 11px; height: 11px; border-radius: 50%; background: hsl(var(--h2) 70% 36%); box-shadow: 0 0 0 7px hsl(var(--h2) 70% 36% / .12), 0 10px 26px hsl(var(--h2) 70% 30% / .28); opacity: 0; pointer-events: none; z-index: 100; transition: opacity .16s ease, width .18s ease, height .18s ease, box-shadow .18s ease; }
-body.cursor-on .cdot { opacity: .8; }
-.cdot.hov { width: 18px; height: 18px; box-shadow: 0 0 0 10px hsl(var(--h2) 70% 36% / .14), 0 12px 30px hsl(var(--h2) 70% 30% / .3); }
-@media (pointer: coarse) { .cdot { display: none; } }
 /* floating dock with section highlight */
 .dock { position: fixed; top: 14px; left: 50%; z-index: 50; display: flex; align-items: center; gap: 18px; padding: 6px 6px 6px 18px; border-radius: 999px; background: hsl(var(--h) 30% 98.5% / .9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 14px 36px hsl(var(--h) 20% 12% / .14), 0 0 0 1px hsl(var(--h) 8% 20% / .08); transform: translate(-50%, -140%); transition: transform .5s var(--ease); white-space: nowrap; }
 .dock.show { transform: translate(-50%, 0); }
@@ -645,7 +640,7 @@ body.cursor-on .cdot { opacity: .8; }
 .pills span:hover, #skills .interests .ilist span:hover, .ptags span:hover { transform: translateY(-3px); border-color: hsl(var(--h2) 70% 36%); background: hsl(var(--h2) 70% 36% / .08); }
 /* hero parallax uses the translate property so it never fights other transforms */
 .hero .feature, .hero .title, .hero-photo img { transition: translate .1s linear; }
-@media (prefers-reduced-motion: reduce) { .fp.rv.in, .mp.rv.in, .tt.rv.in { animation: none; opacity: 1; } .cdot { display: none; } }
+@media (prefers-reduced-motion: reduce) { .fp.rv.in, .mp.rv.in, .tt.rv.in { animation: none; opacity: 1; } }
 
 /* curved hero edge */
 .hero-edge { position: absolute; left: 0; bottom: -1px; width: 100%; height: max(26px, calc(56 * var(--u))); z-index: 2; pointer-events: none; display: block; }
@@ -670,7 +665,6 @@ body.cursor-on .cdot { opacity: .8; }
 </head>
 <body>
 <div class="sprog" aria-hidden="true"></div>
-<div class="cdot" aria-hidden="true"></div>
 <nav class="dock" aria-label="Section navigation">
   <a href="#top" class="dock-name">Selena Chik</a>
   <span class="dock-links"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></span>
@@ -715,7 +709,7 @@ body.cursor-on .cdot { opacity: .8; }
   </h1>
 
   <div class="h-abs about load">
-    <p class="intro">Business Analytics &amp; Finance student at CSUF and data analyst working in <span class="rotw">SQL, Python and Power BI</span>.</p>
+    <p class="intro">Business Analytics &amp; Finance student at CSUF and data analyst working in <span class="rotw">SQL, Python and Power BI.</span></p>
     <a href="#projects" class="pill-btn"><span class="txt">View my projects</span><span class="arr"><svg width="14" height="14"><use href="#i-arrow"/></svg></span></a>
   </div>
 
@@ -1068,11 +1062,11 @@ body.cursor-on .cdot { opacity: .8; }
     let i = 0;
     const type = () => {
       if (id !== cardRun) return;
-      i = Math.min(QUERY.length, i + 2); qcode.textContent = QUERY.slice(0, i);
-      if (i < QUERY.length) return setTimeout(type, 18);
+      i = Math.min(QUERY.length, i + 1); qcode.textContent = QUERY.slice(0, i);
+      if (i < QUERY.length) return setTimeout(type, 38);
       setTimeout(() => {
         if (id !== cardRun) return;
-        qt.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: "forwards" }).onfinish = () => { qt.style.opacity = 0; };
+        qt.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: "forwards" }).onfinish = () => { qt.style.opacity = 0; };
         big.style.opacity = ""; cardP.style.opacity = "";
         big.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 400, easing: "ease-out" });
         cardP.animate([{ opacity: 0 }, { opacity: .7 }], { duration: 400 });
@@ -1080,11 +1074,13 @@ body.cursor-on .cdot { opacity: .8; }
         anim(sp, [{ strokeDashoffset: spL }, { strokeDashoffset: 0 }], { duration: 1200 });
         anim(pf, [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 1300 });
         sp.style.strokeDashoffset = ""; pf.style.transform = "";
-      }, 380);
+      }, 1500);
     };
     setTimeout(type, delay || 0);
   };
-  runCard(700);
+  let introPending = false;
+  try { introPending = !reduce && sessionStorage.getItem("introDots") !== "1"; } catch (e) {}
+  runCard(introPending ? 1900 : 700);
 
   /* scroll reveals + counters */
   let io = null;
@@ -1160,17 +1156,6 @@ body.cursor-on .cdot { opacity: .8; }
       e.preventDefault(); t.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     }));
     if (reduce) return;
-    /* cursor dot */
-    const dot = document.querySelector(".cdot");
-    if (fine) {
-      let tx = -40, ty = -40, x = tx, y = ty;
-      addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; document.body.classList.add("cursor-on"); }, { passive: true });
-      document.addEventListener("mouseleave", () => document.body.classList.remove("cursor-on"));
-      const hov = "a, button, .fp, .mp, .tt, .pills span, .ilist span, .ptags span";
-      addEventListener("pointerover", e => dot.classList.toggle("hov", !!e.target.closest(hov)));
-      const loop = () => { x += (tx - x) * .18; y += (ty - y) * .18; dot.style.transform = "translate3d(" + x + "px," + y + "px,0) translate(-50%,-50%)"; requestAnimationFrame(loop); };
-      loop();
-    }
     /* hero parallax on pointer move */
     if (fine && !phone()) {
       const layers = [[hero.querySelector(".feature"), 1.6], [hero.querySelector(".title"), -.5], [hero.querySelector("#heroPhoto img"), .7]].filter(l => l[0]);
@@ -1187,7 +1172,7 @@ body.cursor-on .cdot { opacity: .8; }
   /* rotating word */
   (() => {
     const w = document.querySelector(".rotw"); if (!w || reduce) return;
-    const words = ["SQL", "Python", "Power BI", "Tableau"];
+    const words = ["SQL.", "Python.", "Power BI.", "Tableau."];
     const p = w.closest("p"); p.setAttribute("aria-label", p.textContent.trim());
     w.classList.add("on"); w.setAttribute("aria-hidden", "true");
     w.innerHTML = "<span>" + words[0] + "</span>";
@@ -1202,7 +1187,7 @@ body.cursor-on .cdot { opacity: .8; }
       fit(nx); void nx.offsetWidth;
       cur.classList.add("out"); nx.classList.remove("next");
       setTimeout(() => cur.remove(), 600);
-    }, 2400);
+    }, 1500);
   })();
 
   /* portrait particle intro: dots drift in, form the photo, then crossfade to it (once per visit) */
