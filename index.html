@@ -550,16 +550,9 @@ footer { font-size: 14px; }
 .sec-head h2 { white-space: nowrap; grid-column: 1 / -1 !important; }
 @media (max-width: 760px) { .sec-head h2 { font-size: 8vw; } }
 
-/* blend each section into the one above it */
-section.blk, .bar { position: relative; }
-section.blk::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--blend) * -.5); height: var(--blend); pointer-events: none; }
-section.blk { --blend: max(110px, calc(220 * var(--u))); }
-#projects { --blend: max(100px, calc(170 * var(--u))); }
-section.blk.light::before { background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 0.0%, var(--black)) 0.0%, color-mix(in srgb, var(--paper) 2.0%, var(--black)) 8.3%, color-mix(in srgb, var(--paper) 7.4%, var(--black)) 16.7%, color-mix(in srgb, var(--paper) 15.6%, var(--black)) 25.0%, color-mix(in srgb, var(--paper) 25.9%, var(--black)) 33.3%, color-mix(in srgb, var(--paper) 37.6%, var(--black)) 41.7%, color-mix(in srgb, var(--paper) 50.0%, var(--black)) 50.0%, color-mix(in srgb, var(--paper) 62.4%, var(--black)) 58.3%, color-mix(in srgb, var(--paper) 74.1%, var(--black)) 66.7%, color-mix(in srgb, var(--paper) 84.4%, var(--black)) 75.0%, color-mix(in srgb, var(--paper) 92.6%, var(--black)) 83.3%, color-mix(in srgb, var(--paper) 98.0%, var(--black)) 91.7%, color-mix(in srgb, var(--paper) 100.0%, var(--black)) 100.0%); }
-section.blk.dark::before { background: linear-gradient(180deg, color-mix(in srgb, var(--black) 0.0%, var(--paper)) 0.0%, color-mix(in srgb, var(--black) 2.0%, var(--paper)) 8.3%, color-mix(in srgb, var(--black) 7.4%, var(--paper)) 16.7%, color-mix(in srgb, var(--black) 15.6%, var(--paper)) 25.0%, color-mix(in srgb, var(--black) 25.9%, var(--paper)) 33.3%, color-mix(in srgb, var(--black) 37.6%, var(--paper)) 41.7%, color-mix(in srgb, var(--black) 50.0%, var(--paper)) 50.0%, color-mix(in srgb, var(--black) 62.4%, var(--paper)) 58.3%, color-mix(in srgb, var(--black) 74.1%, var(--paper)) 66.7%, color-mix(in srgb, var(--black) 84.4%, var(--paper)) 75.0%, color-mix(in srgb, var(--black) 92.6%, var(--paper)) 83.3%, color-mix(in srgb, var(--black) 98.0%, var(--paper)) 91.7%, color-mix(in srgb, var(--black) 100.0%, var(--paper)) 100.0%); }
-.bar { border-bottom: 0; }
-.bar::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: max(50px, calc(90 * var(--u))); pointer-events: none; background: linear-gradient(180deg, color-mix(in srgb, var(--black) 0.0%, transparent) 0%, color-mix(in srgb, var(--black) 2.8%, transparent) 10%, color-mix(in srgb, var(--black) 10.4%, transparent) 20%, color-mix(in srgb, var(--black) 21.6%, transparent) 30%, color-mix(in srgb, var(--black) 35.2%, transparent) 40%, color-mix(in srgb, var(--black) 50.0%, transparent) 50%, color-mix(in srgb, var(--black) 64.8%, transparent) 60%, color-mix(in srgb, var(--black) 78.4%, transparent) 70%, color-mix(in srgb, var(--black) 89.6%, transparent) 80%, color-mix(in srgb, var(--black) 97.2%, transparent) 90%, color-mix(in srgb, var(--black) 100.0%, transparent) 100%); }
-@media (max-width: 760px) { section.blk { --blend: 120px; } #projects { --blend: 100px; } .bar::before { height: 30px; } }
+/* clean section edges, warm charcoal instead of near-black */
+:root { --black: hsl(43 8% 9%); }
+.tabs { background: hsl(var(--h) 6% 16%); }
 </style>
 </head>
 <body>
